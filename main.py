@@ -1,42 +1,36 @@
-from aerolinea import Aerolinea, Avion, BaseAerea
-from pasajero import Pasajero, Reservacion
-from tripulacion import Piloto, Sobrecargo
+from compania_teatral import CompaniaTeatral
+from obra import Obra
+from actor import Actor
+from tecnico_escenico import TecnicoEscenico
 
+def main():
+    # 1. Crear 1 compañia teatral
+    compania = CompaniaTeatral("COMP-001", "Teatro Nacional de Arte", "Peru")
+
+    # 2. Crear 2 obras
+    obra1 = Obra("OB-101", "Hamlet", "Tragedia")
+    obra2 = Obra("OB-102", "El Fantasma de la Opera", "Musical")
+
+    # 3. Crear Artistas para Obra 1 (1 Actor, 1 Tecnico)
+    actor1 = Actor("Carlos Alcantara", "A-01", 15, 25, "Protagonista")  # Seleccionado
+    tecnico1 = TecnicoEscenico("Lucia Mendez", "T-01", 8, "Iluminacion", 12)  # Seleccionado
+
+    obra1.agregar_artista(actor1)
+    obra1.agregar_artista(tecnico1)
+
+    # 4. Crear Artistas para Obra 2 (1 Actor, 1 Tecnico)
+    actor2 = Actor("Gisela Ponce", "A-02", 5, 10, "Secundario")  # No seleccionado
+    tecnico2 = TecnicoEscenico("Roberto Gomez", "T-02", 12, "Vestuario", 15)  # No seleccionado
+
+    obra2.agregar_artista(actor2)
+    obra2.agregar_artista(tecnico2)
+
+    # 5. Agregar las obras a la compañia
+    compania.agregar_obra(obra1)
+    compania.agregar_obra(obra2)
+
+    # 6. Listar la informacion aplicando Polimorfismo
+    compania.listar_informacion_completa()
 
 if __name__ == "__main__":
-    # Inicializacion
-    aero = Aerolinea("Mexicana Global", "MXG")
-    base1 = BaseAerea("Ciudad de Mexico", 5)
-    base2 = BaseAerea("Cancun", 3)
-    
-    aero.agregar_base_aerea(base1)
-    aero.agregar_base_aerea(base2)
-
-    base1.agregar_avion(Avion("XA-ABC", "Boeing 737", 180))
-    base2.agregar_avion(Avion("XA-XYZ", "Airbus A320", 150))
-
-    piloto = Piloto("Carlos Perez", "P001", 3500, base1, "LIC-9988", "Boeing 737")
-    sobrecargo = Sobrecargo("Ana Gomez", "S001", 1200, base1, ["Español", "Ingles"], 6)
-
-    p1 = Pasajero("Luis Torres", "A1234567", "Mexicana")
-    aero.registrar_pasajero(p1)
-
-    # Creacion de reservaciones (Clase Asociación)
-    res1 = Reservacion("12A", "2026-05-10", 250.0, piloto, p1)
-    res2 = Reservacion("14B", "2026-03-01", 300.0, sobrecargo, p1)
-    p1.agregar_reservacion(res1)
-    p1.agregar_reservacion(res2)
-
-    tripulantes = [piloto, sobrecargo]
-
-    print("\n--- PRUEBA C (Polimorfismo) ---")
-    for t in tripulantes:
-        print(t.obtener_info())
-
-    print("\n--- PRUEBA D (Elegibles en CDMX) ---")
-    for t in aero.obtener_tripulantes_elegibles_por_base("Ciudad de Mexico", tripulantes):
-        print(f"- {t.nombre} es elegible.")
-
-    print("\n--- PRUEBA E (Reservaciones ordenadas) ---")
-    for r in aero.obtener_reservaciones_por_pasajero("A1234567"):
-        print(f"Fecha: {r['fecha']} | Asiento: {r['asiento']} | Operador: {r['tripulante']}")
+    main()
